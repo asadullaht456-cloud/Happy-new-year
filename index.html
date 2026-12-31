@@ -214,6 +214,12 @@
         @keyframes flipOut { to { transform: rotateX(-88deg); opacity: 0; } }
         @keyframes flipIn { from { transform: rotateX(88deg); opacity: 0; } }
 
+        /* Easter egg, bottom right */
+        .egg { position: relative; z-index: 2; align-self: flex-end; margin: 0 var(--s4) var(--s2); }
+        .egg summary { list-style: none; padding: 0; font-size: .95rem; }
+        .egg summary::-webkit-details-marker { display: none; }
+        .egg p { position: absolute; right: 0; bottom: calc(100% + 4px); width: min(320px, calc(100vw - 40px)); padding: var(--s3); border: 3px solid var(--ink); border-radius: var(--radius); background: var(--yellow); font-weight: 600; transform: rotate(-1.5deg); }
+
         /* Last ten seconds */
         #finalOverlay { position: fixed; inset: 0; z-index: 5; display: grid; place-content: center; text-align: center; background: var(--cobalt); color: #fff; }
         #finalOverlay p { font: 400 1.5rem var(--display); }
@@ -238,7 +244,7 @@
             .preview-pane { grid-area: preview; }
             .preview-pane > div { position: sticky; top: var(--s4); max-height: calc(100dvh - 48px); overflow: hidden auto; }
         }
-        @media (max-width: 480px) { .topbar, #welcome, #create, #receive { padding-left: 20px; padding-right: 20px; } .topbar .link { margin-right: -20px; } #sendStep .btn { width: 100%; } }
+        @media (max-width: 480px) { .topbar, #welcome, #create, #receive { padding-left: 20px; padding-right: 20px; } .topbar .link { margin-right: -20px; } .egg { margin-right: 20px; } #sendStep .btn { width: 100%; } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } #demo .slot { transform: none; } }
     </style>
 </head>
@@ -345,6 +351,11 @@
             </div>
         </section>
     </main>
+
+    <details class="egg">
+        <summary class="link">who cooked this? 🥜</summary>
+        <p>Asad and Annas cooked. Antigravity and Claude were on the aux, Creativity hard carried, and our peanut brains did the absolute most. No thoughts, just vibes. 🥜</p>
+    </details>
 
     <div id="finalOverlay" hidden>
         <p>2027 drops in</p>
