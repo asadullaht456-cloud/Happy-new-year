@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ff5a9d">
+    <meta name="description" content="Make a New Year card they have to scratch. Your words, pics and voice note are hiding under the foil.">
+    <meta property="og:title" content="You’ve got a New Year scratchie">
+    <meta property="og:description" content="Scratch the foil to see what it says. No peeking.">
+    <meta property="og:type" content="website">
+    <title>Scratchie 2027</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff5a9d'/%3E%3Cpath d='M8 18h48v9a5 5 0 000 10v9H8v-9a5 5 0 000-10z' fill='%23ffdc1f'/%3E%3Cpath d='M20 38l7-12 5 12 5-12 7 12' fill='none' stroke='%232234e8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@500;600;700&family=Gochi+Hand&display=swap" rel="stylesheet">
+    <script>document.documentElement.classList.add('js');</script>
+    <style>
+        :root {
+            --pink: #ff5a9d;
+            --blush: #ffe6f0;
+            --yellow: #ffdc1f;
+            --cobalt: #2234e8;
+            --ink: #15104d;
+            --paper: #fffdf2;
+            --alert: #a80f2b;
+            --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px; --s6: 64px;
+            --radius: 14px;
+            --display: 'Bowlby One', 'Arial Black', system-ui, sans-serif;
+            --sans: 'Figtree', system-ui, sans-serif;
+            --hand: 'Gochi Hand', 'Segoe Print', system-ui, cursive;
+        }
+        * { box-sizing: border-box; margin: 0; }
+        [hidden] { display: none !important; }
+        html { background: var(--pink); color-scheme: light; }
+        body {
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            color: var(--ink);
+            font: 500 1.0625rem/1.55 var(--sans);
+        }
+        h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.04; text-wrap: balance; }
+        h1:focus { outline: none; }
+        a { color: inherit; }
+        :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+        ::selection { background: var(--cobalt); color: #fff; }
+
+        /* Paper confetti drifting behind everything */
+        .drift {
+            position: fixed; inset: -420px 0 0; pointer-events: none;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cg fill='%23ff86b8'%3E%3Crect x='40' y='50' width='26' height='12' rx='2' transform='rotate(28 53 56)'/%3E%3Ccircle cx='330' cy='90' r='9'/%3E%3Crect x='190' y='330' width='28' height='12' rx='2' transform='rotate(-40 204 336)'/%3E%3C/g%3E%3Cg fill='%23f23f88'%3E%3Crect x='210' y='130' width='24' height='11' rx='2' transform='rotate(-18 222 135)'/%3E%3Ccircle cx='90' cy='250' r='8'/%3E%3Crect x='345' y='260' width='26' height='12' rx='2' transform='rotate(62 358 266)'/%3E%3C/g%3E%3C/svg%3E");
+            animation: drift 45s linear infinite;
+        }
+        @keyframes drift { to { transform: translateY(420px); } }
+        #skyCanvas { position: fixed; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
+
+        /* Buttons: two styles and a text link, one size */
+        .btn, .link {
+            display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+            min-height: 48px; padding: 0 var(--s4);
+            border: 2px solid transparent; border-radius: 999px;
+            background: none; color: var(--ink);
+            font: 700 1.0625rem/1.2 var(--sans); text-align: center; text-decoration: none;
+            cursor: pointer; transition: background-color .15s, transform .1s;
+        }
+        .btn { background: #fff; border-color: var(--ink); }
+        .btn:hover { background: var(--yellow); }
+        .btn.primary { background: var(--cobalt); color: #fff; }
+        .btn.primary:hover { background: var(--ink); }
+        .btn:active { transform: scale(.95); }
+        .link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+        .link:hover { text-decoration-thickness: 4px; }
+
+        .topbar {
+            position: relative; z-index: 2;
+            display: flex; align-items: center; justify-content: space-between;
+            width: 100%; max-width: 1200px; margin: 0 auto; padding: var(--s3) var(--s4);
+        }
+        .brand { font: 400 1.25rem var(--display); text-decoration: none; }
+        .topbar .link { margin-right: calc(var(--s4) * -1); text-decoration: none; }
+        main { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; }
+        .lede { max-width: 32em; font-size: 1.2rem; }
+        .cta { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); }
+
+        /* The ticket */
+        .ticket {
+            padding: var(--s4) clamp(22px, 5vw, 36px) clamp(24px, 5vw, 36px);
+            background: var(--yellow); text-align: start;
+            --bite: #0000 7px, #000 7.5px;
+            -webkit-mask: radial-gradient(circle at 0 12px, var(--bite)) 0 0 / 51% 24px repeat-y, radial-gradient(circle at 100% 12px, var(--bite)) 100% 0 / 51% 24px repeat-y;
+            mask: radial-gradient(circle at 0 12px, var(--bite)) 0 0 / 51% 24px repeat-y, radial-gradient(circle at 100% 12px, var(--bite)) 100% 0 / 51% 24px repeat-y;
+        }
+        .ticket-head {
+            display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+            padding-bottom: var(--s3); margin-bottom: var(--s4); border-bottom: 3px dashed var(--ink);
+            perspective: 700px;
+        }
+        .ticket-year { font: 400 clamp(2.6rem, 11vw, 4rem)/1 var(--display); color: var(--cobalt); }
+        .ticket-head p { text-align: end; font-size: .95rem; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; }
+        .ticket-head p span { display: block; }
+        .foil-box { position: relative; border: 3px solid var(--ink); border-radius: var(--radius); background: var(--paper); overflow: hidden; }
+        .panel { padding: clamp(20px, 5vw, 32px); min-height: 210px; display: flex; flex-direction: column; justify-content: safe center; font-family: var(--hand); overflow-wrap: anywhere; }
+        .letter-to { font: 400 clamp(1.7rem, 6vw, 2.2rem)/1.15 var(--hand); color: var(--cobalt); }
+        .letter-msg { margin-top: var(--s2); font-size: clamp(1.4rem, 5vw, 1.7rem); line-height: 1.3; white-space: pre-wrap; }
+        .is-long .letter-msg { font-size: 1.2rem; }
+        .letter-from { margin-top: var(--s3); font-size: 1.5rem; line-height: 1.2; }
+        .foil { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .45s, transform .45s; }
+        .foil:active { cursor: grabbing; }
+        .foil.gone { opacity: 0; transform: scale(1.06); pointer-events: none; }
+        .sealed .panel { max-height: max(210px, 46dvh); overflow: hidden; user-select: none; -webkit-user-select: none; }
+        .sealed :is(.extras, .back) { display: none; }
+        .letter-voice { margin-top: var(--s4); }
+        .letter-voice p { font-weight: 700; margin-bottom: var(--s2); }
+        .extras .flip { margin-top: var(--s4); }
+
+        /* Two sides: message on the front, photos on the back. The back takes its height from the front. */
+        .slot, #previewLetter { perspective: 1400px; }
+        .flipper { position: relative; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.45, .05, .2, 1); }
+        .flipper.flipped { transform: rotateY(180deg); }
+        .front, .back { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+        .back { position: absolute; inset: 0; display: flex; flex-direction: column; transform: rotateY(180deg); }
+        .has-pics .panel { min-height: clamp(210px, 44dvh, 380px); }
+        .slides { flex: 1; min-height: 0; display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; border: 3px solid var(--ink); border-radius: var(--radius); background: var(--paper); }
+        .slides::-webkit-scrollbar { display: none; }
+        .photo { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; display: flex; flex-direction: column; min-width: 0; padding: 10px; border: 0; background: none; color: var(--ink); cursor: zoom-in; }
+        .photo:focus-visible { outline-offset: -6px; }
+        .photo img { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+        .photo span { margin-top: var(--s2); font: 400 1.35rem/1.15 var(--hand); overflow-wrap: anywhere; }
+        .back-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); margin-top: var(--s3); }
+        .slide-nav { display: flex; align-items: center; gap: var(--s2); font-weight: 700; font-variant-numeric: tabular-nums; }
+        .slide-nav .btn { width: 48px; padding: 0; }
+        .slide-nav svg { width: 20px; }
+        html:not(.js) .back { position: static; transform: none; margin-top: var(--s4); }
+        html:not(.js) .slides { display: block; }
+        html:not(.js) .photo { width: 100%; }
+        html:not(.js) :is(.flip, .back-foot) { display: none; }
+
+        .scratch-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s3); min-height: 48px; margin-top: var(--s2); }
+        .react { font-weight: 700; }
+        .scratch-foot .link, .cta .link { padding: 0; }
+        #receive:not(.sealed) .scratch-foot { display: none; }
+
+        /* Welcome */
+        #welcome { width: 100%; max-width: 1200px; margin: auto; padding: var(--s3) var(--s4) var(--s6); display: grid; gap: var(--s5) var(--s6); align-items: center; }
+        #welcome h1 { font-size: clamp(2.6rem, 11.5vw, 5.1rem); }
+        #welcome .lede { margin: var(--s4) 0; }
+        #demo { width: 100%; max-width: 520px; margin: 0 auto; }
+        #demo .slot { transform: rotate(2.5deg); }
+        #demo .scratch-foot { margin-top: var(--s4); }
+
+        /* Create */
+        #create { width: 100%; max-width: 1200px; margin: 0 auto; padding: var(--s3) var(--s4) var(--s6); }
+        #create h1 { font-size: clamp(2.3rem, 7vw, 4rem); }
+        .maker { display: grid; gap: var(--s4) var(--s5); margin-top: var(--s4); }
+        .maker > *, .pair > * { min-width: 0; }
+        .steps, #sendStep { padding: clamp(20px, 4vw, 36px); background: var(--blush); border-radius: 22px; }
+        .steps section + section { margin-top: var(--s4); padding-top: var(--s4); border-top: 3px dashed var(--pink); }
+        .steps section > h2, #sendStep h2 { font-size: 1.5rem; margin-bottom: var(--s3); }
+        .pair { display: grid; gap: var(--s3); }
+        label, .label { display: block; margin-bottom: var(--s2); font-weight: 700; }
+        input[type=text], textarea {
+            width: 100%; min-height: 48px; padding: 10px var(--s3);
+            background: #fff; color: var(--ink);
+            border: 2px solid var(--ink); border-radius: var(--radius); font: 500 1.0625rem/1.5 var(--sans);
+        }
+        ::placeholder { color: #6a6690; opacity: 1; }
+        textarea { min-height: 136px; resize: vertical; display: block; }
+        .row { display: flex; flex-wrap: wrap; gap: var(--s2); }
+        .hint { font-size: .975rem; margin-top: var(--s2); }
+        .hint.alert { color: var(--alert); font-weight: 700; }
+        .hint:empty { display: none; }
+        #starters { margin-bottom: var(--s3); }
+        .media + .media { margin-top: var(--s4); }
+        .photo-row { display: grid; grid-template-columns: 48px 1fr auto; gap: var(--s2); align-items: center; margin-bottom: var(--s2); }
+        .photo-row img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; }
+        audio { width: 100%; height: 48px; display: block; }
+        #draftAudio { margin-bottom: var(--s2); }
+        #sendStep .hint { margin: 0 0 var(--s3); }
+        #sendStep .link { margin-top: var(--s2); padding: 0; margin-right: var(--s4); }
+
+        /* Receive */
+        #receive { width: 100%; max-width: 640px; margin: auto; padding: var(--s3) var(--s4) var(--s6); }
+        #receive h1 { font-size: clamp(2rem, 8vw, 3.4rem); overflow-wrap: anywhere; }
+        #receive .lede { margin: var(--s3) 0 var(--s4); overflow-wrap: anywhere; }
+        #receive .cta { margin-top: var(--s4); }
+        #receive:not(.sealed) .slot { animation: won .6s cubic-bezier(.2, .8, .2, 1); }
+        @keyframes won { 35% { transform: scale(1.03) rotate(-1.2deg); } }
+        .flip-out { animation: flipOut .52s ease-in forwards; }
+        .flip-in { animation: flipIn .8s cubic-bezier(.2, .8, .2, 1); }
+        @keyframes flipOut { to { transform: rotateX(-88deg); opacity: 0; } }
+        @keyframes flipIn { from { transform: rotateX(88deg); opacity: 0; } }
+
+        /* Last ten seconds */
+        #finalOverlay { position: fixed; inset: 0; z-index: 5; display: grid; place-content: center; text-align: center; background: var(--cobalt); color: #fff; }
+        #finalOverlay p { font: 400 1.5rem var(--display); }
+        #finalNumber { font: 400 clamp(10rem, 45vw, 20rem)/1.1 var(--display); color: var(--yellow); }
+        .pulse { animation: pulse .8s cubic-bezier(.2, .8, .2, 1); }
+        @keyframes pulse { from { transform: scale(1.3); opacity: .3; } }
+
+        #lightbox { margin: auto; padding: var(--s3); border: 3px solid var(--ink); border-radius: var(--radius); max-width: min(92vw, 640px); background: #fff; color: var(--ink); text-align: center; }
+        #lightbox::backdrop { background: #15104de0; }
+        #lightbox img { display: block; max-width: 100%; max-height: 70dvh; margin: 0 auto; }
+        #lightbox p { margin: var(--s2) 0; font: 400 1.5rem/1.2 var(--hand); }
+
+        /* Shown only where scripts can't run, such as iPhone file previews */
+        #noJs { max-width: 640px; width: 100%; margin: var(--s5) auto; padding: 0 var(--s4); }
+        .js #noJs, html:not(.js) #soundBtn { display: none; }
+
+        @media (min-width: 560px) { .pair { grid-template-columns: 1fr 1fr; } }
+        @media (min-width: 920px) {
+            #welcome { grid-template-columns: 1.1fr 1fr; }
+            .maker { grid-template: "steps preview" auto "send preview" 1fr / 1.1fr 1fr; }
+            .steps { grid-area: steps; } #sendStep { grid-area: send; }
+            .preview-pane { grid-area: preview; }
+            .preview-pane > div { position: sticky; top: var(--s4); max-height: calc(100dvh - 48px); overflow: hidden auto; }
+        }
+        @media (max-width: 480px) { .topbar, #welcome, #create, #receive { padding-left: 20px; padding-right: 20px; } .topbar .link { margin-right: -20px; } #sendStep .btn { width: 100%; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } #demo .slot { transform: none; } }
+    </style>
+</head>
+<body>
+    <div class="drift" aria-hidden="true"></div>
+    <canvas id="skyCanvas" aria-hidden="true"></canvas>
+
+    <header class="topbar">
+        <a class="brand" id="brand" href="#">Scratchie</a>
+        <button type="button" class="link" id="soundBtn">Mute the noise</button>
+    </header>
+
+    <main>
+        <div id="noJs"><p>This card needs JavaScript. Open it in a web browser such as Chrome or Safari.</p></div>
+
+        <section id="welcome" hidden>
+            <div>
+                <h1 tabindex="-1">Send a card they have to scratch</h1>
+                <p class="lede">Hide your New Year message, pics and voice note under the foil. They scratch, it slaps, fireworks go off.</p>
+                <div class="cta">
+                    <a class="btn primary" data-create href="#create">Cook up a card</a>
+                    <a class="link" id="exampleLink" href="#">Show me the vibe</a>
+                </div>
+            </div>
+            <div id="demo">
+                <div class="slot"></div>
+                <div class="scratch-foot"><p class="react" role="status"></p><button type="button" class="link skip">Scratch it for me</button></div>
+            </div>
+        </section>
+
+        <section id="create" hidden>
+            <h1 tabindex="-1">Let’s cook</h1>
+            <div class="maker">
+                <div class="steps">
+                    <section>
+                        <h2>1. Who’s getting it?</h2>
+                        <div class="pair">
+                            <div><label for="inputTo">Their name</label><input id="inputTo" type="text" dir="auto" maxlength="40" autocomplete="off" placeholder="The lucky one"></div>
+                            <div><label for="inputFrom">Your name</label><input id="inputFrom" type="text" dir="auto" maxlength="40" autocomplete="off" placeholder="Take the credit"></div>
+                        </div>
+                    </section>
+                    <section>
+                        <h2>2. Spill it</h2>
+                        <p class="label" id="startersLabel">No words? Steal ours for your…</p>
+                        <div class="row" id="starters" role="group" aria-labelledby="startersLabel"></div>
+                        <label for="inputMsg">Your message</label>
+                        <textarea id="inputMsg" dir="auto" maxlength="500" placeholder="Say it with your whole chest"></textarea>
+                    </section>
+                    <section>
+                        <h2>3. Add the lore (optional)</h2>
+                        <div class="media">
+                            <p class="label">Pics</p>
+                            <div id="photoList"></div>
+                            <button type="button" class="btn" id="addPhotosBtn">Add pics</button>
+                            <input id="photoInput" type="file" accept="image/*" multiple hidden>
+                            <p class="hint" id="photoStatus" role="status">Up to 8. Yes, even the blurry ones.</p>
+                        </div>
+                        <div class="media">
+                            <p class="label">Voice note</p>
+                            <audio id="draftAudio" controls hidden></audio>
+                            <div class="row">
+                                <button type="button" class="btn" id="recBtn">Record a yap</button>
+                                <button type="button" class="btn" id="addAudioBtn">Upload audio</button>
+                                <button type="button" class="btn" id="clearVoiceBtn" hidden>Yeet the voice note</button>
+                            </div>
+                            <input id="audioInput" type="file" accept="audio/*" hidden>
+                            <p class="hint" id="voiceStatus" role="status"></p>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="preview-pane"><div>
+                    <p class="label">What’s under the foil</p>
+                    <div id="previewLetter"></div>
+                </div></div>
+
+                <section id="sendStep">
+                    <h2>Send it, no cap</h2>
+                    <p class="hint" id="sendNote"></p>
+                    <div class="row">
+                        <button type="button" class="btn" id="downloadBtn">Download the card</button>
+                        <button type="button" class="btn" id="copyBtn">Copy the link</button>
+                        <a class="btn" id="whatsappBtn" target="_blank" rel="noopener noreferrer">Drop it on WhatsApp</a>
+                        <button type="button" class="btn" id="shareBtn">More ways to send</button>
+                    </div>
+                    <p class="hint" id="sendStatus" role="status" style="margin:8px 0 0"></p>
+                    <p class="hint alert" id="saveStatus" role="status" style="margin:8px 0 0"></p>
+                    <button type="button" class="link" id="tryBtn">Scratch it yourself first</button>
+                    <button type="button" class="link" id="resetBtn">Scrap it, start over</button>
+                </section>
+            </div>
+        </section>
+
+        <section id="receive" hidden>
+            <h1 id="cardTitle" tabindex="-1"></h1>
+            <p class="lede" id="cardFrom"></p>
+            <div class="slot" id="cardLetter"></div>
+            <div class="scratch-foot"><p class="react" role="status"></p><button type="button" class="link skip" id="skipBtn">Scratch it for me</button></div>
+            <div class="cta" id="afterCta" hidden>
+                <button type="button" class="btn" id="fireworksBtn">More fireworks pls</button>
+                <a class="link" id="makeOwn" data-create href="#create">Cook up your own card</a>
+                <button type="button" class="link" id="backBtn" hidden>Back to editing</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="finalOverlay" hidden>
+        <p>2027 drops in</p>
+        <div id="finalNumber">10</div>
+        <p>Make a wish, bestie</p>
+    </div>
+
+    <dialog id="lightbox" aria-label="Photo">
+        <img id="lightboxImg" alt="">
+        <p id="lightboxCaption" dir="auto"></p>
+        <form method="dialog"><button class="btn">Close</button></form>
+    </dialog>
+
+    <template id="letterTpl">
+        <div class="flipper">
+        <article class="ticket front">
+            <header class="ticket-head">
+                <div class="ticket-year" data-year>2027</div>
+                <p><span data-until>Happy New Year</span><span>No. 002027</span></p>
+            </header>
+            <div class="foil-box">
+                <div class="panel">
+                    <h2 class="letter-to" dir="auto"></h2>
+                    <p class="letter-msg" dir="auto"></p>
+                    <p class="letter-from" dir="auto"></p>
+                </div>
+            </div>
+            <div class="extras">
+                <div class="letter-voice" hidden><p>They yapped for you. Press play.</p><audio controls preload="metadata"></audio></div>
+                <button type="button" class="btn primary flip"></button>
+            </div>
+        </article>
+        <section class="ticket back" aria-label="Photos">
+            <header class="ticket-head">
+                <div class="ticket-year" data-year>2027</div>
+                <p><span data-until>Happy New Year</span><span>No. 002027</span></p>
+            </header>
+            <div class="slides"></div>
+            <div class="back-foot">
+                <div class="slide-nav">
+                    <button type="button" class="btn prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+                    <span class="count" role="status"></span>
+                    <button type="button" class="btn next" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+                </div>
+                <button type="button" class="btn primary flip">Flip it back</button>
+            </div>
+        </section>
+        </div>
+    </template>
+
+    <!-- Filled in when a card is downloaded -->
+    <script id="keepsakeData" type="application/json">null</script>
+
+    <script>
+(() => {
+'use strict';
+
+const PRISTINE = document.documentElement.outerHTML;   // untouched copy, used to build downloadable cards
+
+const YEAR_FROM = 2026, YEAR_TO = 2027;
+const TARGET = new Date(YEAR_TO, 0, 1).getTime();   // midnight where the reader is
+const STORAGE_KEY = 'scratchie_draft_2027';
+const MAX_PHOTOS = 8, MAX_FILE = 4.5 * 1024 * 1024;
+const BASE = location.href.split(/[?#]/)[0];
+const IS_LOCAL = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isMobile = () => innerWidth < 680;
+const $ = id => document.getElementById(id);
+
+const DEFAULT_MSG = `New year, same you, because you already ate. Happy ${YEAR_TO}!`;
+const STARTERS = {
+    'Bestie': `You carried my whole ${YEAR_FROM}, no cap. The late-night yaps, the random food runs, the unhinged voice notes. Core memories, all of it. ${YEAR_TO} is our era.`,
+    'Fam': `Shoutout to the OG squad. You put up with me all year and still saved me a plate. That’s real love. Good health, good food and zero drama for us in ${YEAR_TO}.`,
+    'Bae': `You’re my favourite notification. Lowkey obsessed, highkey grateful. ${YEAR_FROM} slapped because you were in it. ${YEAR_TO}? Still choosing you.`,
+    'Work bestie': `You made Monday meetings survivable and your replies never missed. May ${YEAR_TO} be all wins and no “quick calls”. Now log off and touch grass, you earned it.`
+};
+const FORTUNE = { to: 'you', from: 'xoxo, the universe', msg: `Your ${YEAR_TO} forecast: main character energy, zero missed alarms, and they text back first.`, photos: [], voice: null };
+
+const state = { muted: false, revealed: Date.now() >= TARGET, lastSecond: null, fireworkInterval: null, wakeLock: null, recorder: null, view: '', until: '' };
+let draft = null, received = null;
+
+/* ---------------- Card data ---------------- */
+const str = (v, max) => typeof v === 'string' ? v.trim().slice(0, max) : '';
+function cleanCard(d) {
+    d = d && typeof d === 'object' ? d : {};
+    return {
+        to: str(d.to, 40), from: str(d.from, 40), msg: str(d.msg, 500),
+        photos: (Array.isArray(d.photos) ? d.photos : [])
+            .filter(p => p && /^data:image\//.test(p.dataUrl)).slice(0, MAX_PHOTOS)
+            .map(p => ({ dataUrl: p.dataUrl, caption: str(p.caption, 60) })),
+        voice: d.voice && /^data:/.test(d.voice.dataUrl) ? { dataUrl: d.voice.dataUrl } : null
+    };
+}
+
+const keepsake = (() => { try { return JSON.parse($('keepsakeData').textContent); } catch { return null; } })();
+
+// Current links keep the text after "#" so it never reaches a server. Older links used "?".
+function cardFromUrl() {
+    for (const part of [location.hash.slice(1), location.search.slice(1)]) {
+        const q = new URLSearchParams(part);
+        if (['card', 'to', 'from', 'msg', 'stk'].some(k => q.has(k))) return cleanCard(Object.fromEntries(q));
+    }
+    return null;
+}
+
+function cardUrl(card) {
+    const q = new URLSearchParams({ card: '1' });
+    for (const k of ['to', 'from', 'msg']) if (card[k]) q.set(k, card[k]);
+    return `${BASE}#${q}`;
+}
+
+function loadDraft() {
+    try { return cleanCard(JSON.parse(localStorage.getItem(STORAGE_KEY))); } catch { return cleanCard(null); }
+}
+
+function draftChanged() {
+    let saved = true;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(draft)); } catch { saved = false; }
+    $('saveStatus').textContent = saved ? '' : 'This card’s too big to save in your browser. Keep this tab open till you’ve downloaded it, or it’s gone gone.';
+    paintLetter($('previewLetter'), draft);
+    updateSend();
+}
+
+/* ---------------- The letter ---------------- */
+function paintLetter(root, card) {
+    const n = $('letterTpl').content.cloneNode(true), q = s => n.querySelector(s);
+    q('.letter-to').textContent = card.to ? `Heyyy ${card.to},` : 'Heyyy you,';
+    q('.letter-msg').textContent = card.msg || DEFAULT_MSG;
+    q('.letter-from').textContent = card.from;
+    q('.letter-from').hidden = !card.from;
+    q('.panel').classList.toggle('is-long', card.msg.length > 180);
+    if (card.voice) {
+        q('.letter-voice').hidden = false;
+        q('audio').src = card.voice.dataUrl;
+    }
+    card.photos.forEach((p, i) => {
+        const b = document.createElement('button'), img = document.createElement('img');
+        b.type = 'button';
+        b.className = 'photo';
+        img.src = p.dataUrl;
+        img.alt = p.caption ? '' : `Photo ${i + 1}`;
+        b.append(img);
+        if (p.caption) {
+            const cap = document.createElement('span');
+            cap.dir = 'auto';
+            cap.textContent = p.caption;
+            b.append(cap);
+        }
+        b.addEventListener('click', () => {
+            $('lightboxImg').src = p.dataUrl;
+            $('lightboxImg').alt = p.caption || `Photo ${i + 1}`;
+            $('lightboxCaption').textContent = p.caption;
+            $('lightbox').showModal();
+        });
+        q('.slides').append(b);
+    });
+
+    const total = card.photos.length, flipper = q('.flipper'), slides = q('.slides'), count = q('.count');
+    const [toBack, toFront] = n.querySelectorAll('.flip');
+    // The preview repaints on every edit, so stay on the side and slide being looked at
+    const wasFlipped = total > 0 && Boolean(root.querySelector('.flipped')), wasAt = root.querySelector('.slides')?.scrollLeft || 0;
+    const flip = on => {
+        flipper.classList.toggle('flipped', on);
+        flipper.querySelector('.front').inert = on;
+        flipper.querySelector('.back').inert = !on;
+    };
+    const at = () => Math.round(slides.scrollLeft / (slides.clientWidth || 1));
+    const showCount = () => {
+        const text = `${at() + 1} of ${total}`;
+        if (count.textContent !== text) count.textContent = text;
+    };
+    const go = by => slides.scrollTo({ left: (at() + by + total) % total * slides.clientWidth, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    flipper.classList.toggle('has-pics', total > 0);
+    toBack.textContent = total === 1 ? 'Flip it for the pic' : 'Flip it for the pics';
+    toBack.hidden = q('.back').hidden = !total;
+    q('.slide-nav').hidden = total < 2;
+    toBack.addEventListener('click', () => { flip(true); toFront.focus({ preventScroll: true }); });
+    toFront.addEventListener('click', () => {
+        flip(false);
+        toBack.focus({ preventScroll: true });
+    });
+    q('.prev').addEventListener('click', () => go(-1));
+    q('.next').addEventListener('click', () => go(1));
+    slides.addEventListener('scroll', showCount, { passive: true });
+    flip(wasFlipped);
+
+    root.replaceChildren(n);
+    slides.scrollLeft = wasAt;
+    showCount();
+    setYearCopy();
+}
+
+/* ---------------- Scratching ---------------- */
+function paintFoil(g, w, h) {
+    const base = g.createLinearGradient(0, 0, w, h);
+    ['#c9ced9', '#f4f6fa', '#b9bfce', '#e3d9ee', '#c3cbdc', '#f1f3f8', '#b4bbcb'].forEach((c, i, a) => base.addColorStop(i / (a.length - 1), c));
+    g.fillStyle = base;
+    g.fillRect(0, 0, w, h);
+    g.save();
+    g.translate(w / 2, h / 2);
+    g.rotate(-0.21);
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.font = "18px 'Bowlby One', 'Arial Black', sans-serif";
+    g.fillStyle = '#8f97ad66';
+    const reach = Math.hypot(w, h) / 2 + 40;
+    for (let y = -reach, i = 0; y < reach; y += 36, i++) {
+        for (let x = -reach + (i % 2) * 75; x < reach; x += 150) g.fillText(i % 2 ? '2027' : 'LUCKY', x, y);
+    }
+    const size = Math.min(44, w / 9);
+    g.font = `${size}px 'Bowlby One', 'Arial Black', sans-serif`;
+    g.lineJoin = 'round';
+    g.lineWidth = size / 3;
+    g.strokeStyle = '#f4f6fa';
+    g.strokeText('SCRATCH ME', 0, 0);
+    g.fillStyle = '#15104d';
+    g.fillText('SCRATCH ME', 0, 0);
+    g.restore();
+}
+
+// Covers the ticket in `root` with foil. Progress is a coarse grid of touched cells, so it survives resizing.
+function scratchPad(root, onDone) {
+    const box = root.querySelector('.foil-box'), panel = box.querySelector('.panel');
+    const react = root.querySelector('.react'), skip = root.querySelector('.skip');
+    const foil = document.createElement('canvas'), g = foil.getContext('2d');
+    const COLS = 24, ROWS = 14, BRUSH = 26, hit = new Set();
+    let w = 0, h = 0, last = null, done = false, lastFx = 0;
+
+    root.classList.add('sealed');
+    panel.inert = true;
+    foil.className = 'foil';
+    foil.setAttribute('aria-hidden', 'true');
+    box.append(foil);
+    react.textContent = 'Rub the foil. No peeking.';
+    skip.hidden = false;
+
+    function fit(repaint) {
+        if (done || !box.clientWidth) return;
+        const dpr = Math.min(devicePixelRatio || 1, 2), old = document.createElement('canvas');
+        if (hit.size) {
+            old.width = foil.width; old.height = foil.height;
+            old.getContext('2d').drawImage(foil, 0, 0);
+        } else if (repaint !== true && w === box.clientWidth && h === box.clientHeight) return;
+        w = box.clientWidth; h = box.clientHeight;
+        foil.width = w * dpr; foil.height = h * dpr;
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (hit.size) g.drawImage(old, 0, 0, w, h); else paintFoil(g, w, h);
+    }
+    const watcher = new ResizeObserver(fit);
+    watcher.observe(box);
+    document.fonts?.load("18px 'Bowlby One'").then(() => { if (!hit.size) fit(true); }).catch(() => {});
+
+    function finish() {
+        if (done) return;
+        done = true;
+        watcher.disconnect();
+        foil.classList.add('gone');
+        setTimeout(() => foil.remove(), 500);
+        panel.inert = false;
+        root.classList.remove('sealed');
+        react.textContent = '';
+        skip.hidden = true;
+        onDone();
+    }
+
+    function rub(e) {
+        const x = e.offsetX, y = e.offsetY, from = last || { x, y };
+        last = { x, y };
+        g.globalCompositeOperation = 'destination-out';
+        g.lineCap = 'round';
+        g.lineWidth = BRUSH * 2;
+        g.beginPath(); g.moveTo(from.x, from.y); g.lineTo(x + 0.01, y); g.stroke();
+        g.globalCompositeOperation = 'source-over';
+
+        const dx = x - from.x, dy = y - from.y, len = dx * dx + dy * dy || 1;
+        for (let i = 0; i < COLS * ROWS; i++) {
+            const cx = (i % COLS + 0.5) * w / COLS, cy = (Math.floor(i / COLS) + 0.5) * h / ROWS;
+            const t = Math.max(0, Math.min(1, ((cx - from.x) * dx + (cy - from.y) * dy) / len));
+            if (Math.hypot(cx - from.x - t * dx, cy - from.y - t * dy) < BRUSH) hit.add(i);
+        }
+        if (e.timeStamp - lastFx > 55) {
+            lastFx = e.timeStamp;
+            AudioEngine.playScratch();
+            Sky.crumbs(e.clientX, e.clientY);
+        }
+        const p = hit.size / (COLS * ROWS);
+        if (p >= 0.5) return finish();
+        const line = p > 0.36 ? 'Almost, bestie…' : p > 0.18 ? 'Wait, it’s getting good' : 'Ooh, keep going';
+        if (react.textContent !== line) react.textContent = line;
+    }
+    foil.addEventListener('pointerdown', e => {
+        if (done || e.button) return;
+        foil.setPointerCapture(e.pointerId);
+        AudioEngine.unlock();
+        last = null;
+        rub(e);
+    });
+    foil.addEventListener('pointermove', e => { if (!done && e.isPrimary && e.buttons & 1) rub(e); });
+    foil.addEventListener('pointerup', () => { last = null; AudioEngine.unlock(); });   // touch may only start sound once the finger lifts
+    skip.onclick = finish;
+}
+
+/* ---------------- Web Audio Engine ---------------- */
+const AudioEngine = (() => {
+    let ctx = null;
+    let masterGain = null;
+    let noiseBuffer = null;
+
+    function ensureContext() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!ctx) {
+            ctx = new AudioCtx();
+            masterGain = ctx.createGain();
+            masterGain.gain.value = state.muted ? 0 : 0.72;
+            masterGain.connect(ctx.destination);
+        }
+        return ctx;
+    }
+
+    function createNoiseBuffer(c) {
+        if (noiseBuffer) return noiseBuffer;
+        const buffer = c.createBuffer(1, c.sampleRate * 1.6, c.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+        noiseBuffer = buffer;
+        return buffer;
+    }
+
+    async function unlock() {
+        const c = ensureContext();
+        if (!c) return false;
+        if (c.state === 'suspended') {
+            try { await c.resume(); } catch (_) {}
+        }
+        return c.state === 'running';
+    }
+
+    function isReady() { return Boolean(ctx && ctx.state === 'running' && !state.muted); }
+
+    function setMuted(m) {
+        state.muted = m;
+        if (masterGain && ctx) masterGain.gain.setTargetAtTime(m ? 0 : 0.72, ctx.currentTime, 0.04);
+        $('soundBtn').textContent = m ? 'Sound on' : 'Mute the noise';
+        if (!m) unlock();
+    }
+
+    function playTick(secLeft) {
+        if (!isReady()) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        const freq = 520 + (10 - Math.min(10, secLeft)) * 42;
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, t);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.12, t + 0.09);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.exponentialRampToValueAtTime(0.18, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.19);
+        osc.connect(g); g.connect(masterGain);
+        osc.start(t); osc.stop(t + 0.22);
+    }
+
+    function playBell(freq, startTime, duration = 2.8, volume = 0.18) {
+        [{ ratio: 1, amp: 1 }, { ratio: 2, amp: 0.42 }, { ratio: 3.01, amp: 0.2 }, { ratio: 4.16, amp: 0.09 }].forEach(({ ratio, amp }) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq * ratio, startTime);
+            const decay = duration / (ratio === 1 ? 1 : ratio * 0.75);
+            g.gain.setValueAtTime(0.0001, startTime);
+            g.gain.exponentialRampToValueAtTime(volume * amp, startTime + 0.014);
+            g.gain.exponentialRampToValueAtTime(0.0001, startTime + decay);
+            osc.connect(g); g.connect(masterGain);
+            osc.start(startTime); osc.stop(startTime + decay + 0.05);
+        });
+    }
+
+    function playMidnightChime() {
+        if (!isReady()) return;
+        const t = ctx.currentTime + 0.02;
+        playBell(659.25, t, 2.2, 0.14);
+        playBell(523.25, t + 0.42, 2.2, 0.14);
+        playBell(587.33, t + 0.84, 2.2, 0.14);
+        playBell(392.00, t + 1.26, 3.2, 0.18);
+        playBell(261.63, t + 2.05, 4.0, 0.22);
+        playBell(523.25, t + 2.05, 3.4, 0.12);
+    }
+
+    function playCelebrationFanfare() {
+        if (!isReady()) return;
+        const t = ctx.currentTime + 0.12;
+        [261.63, 329.63, 392.00, 493.88, 587.33, 659.25, 783.99, 987.77, 1046.50].forEach((f, idx) => {
+            const start = t + idx * 0.105;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(f, start);
+            g.gain.setValueAtTime(0.0001, start);
+            g.gain.exponentialRampToValueAtTime(0.11, start + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, start + 1.9);
+            osc.connect(g); g.connect(masterGain);
+            osc.start(start); osc.stop(start + 2.0);
+        });
+    }
+
+    function playFireworkBurst(intensity = 0.75) {
+        if (!isReady()) return;
+        const t = ctx.currentTime;
+        const buf = createNoiseBuffer(ctx);
+        const boomOsc = ctx.createOscillator();
+        const boomGain = ctx.createGain();
+        boomOsc.type = 'sine';
+        boomOsc.frequency.setValueAtTime(115 + Math.random() * 25, t);
+        boomOsc.frequency.exponentialRampToValueAtTime(34, t + 0.38);
+        boomGain.gain.setValueAtTime(0.001, t);
+        boomGain.gain.exponentialRampToValueAtTime(0.24 * intensity, t + 0.015);
+        boomGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+        boomOsc.connect(boomGain); boomGain.connect(masterGain);
+        boomOsc.start(t); boomOsc.stop(t + 0.48);
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = buf;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1200 + Math.random() * 900, t);
+        filter.frequency.exponentialRampToValueAtTime(360, t + 0.75);
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(0.0001, t);
+        nGain.gain.exponentialRampToValueAtTime(0.14 * intensity, t + 0.02);
+        nGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.78);
+        noise.connect(filter); filter.connect(nGain); nGain.connect(masterGain);
+        noise.start(t); noise.stop(t + 0.85);
+    }
+
+    function playScratch() {
+        if (!isReady()) return;
+        const t = ctx.currentTime, n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        n.buffer = createNoiseBuffer(ctx);
+        f.type = 'bandpass';
+        f.frequency.value = 2600 + Math.random() * 1800;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.16, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+        n.connect(f); f.connect(g); g.connect(masterGain);
+        n.start(t, Math.random()); n.stop(t + 0.1);
+    }
+
+    function playGrandCelebration() {
+        if (!isReady()) return;
+        playMidnightChime();
+        setTimeout(playCelebrationFanfare, 650);
+        setTimeout(() => playFireworkBurst(0.9), 200);
+        setTimeout(() => playFireworkBurst(0.75), 900);
+        setTimeout(() => playFireworkBurst(0.8), 1650);
+    }
+
+    return { unlock, isReady, setMuted, playTick, playFireworkBurst, playScratch, playCelebrationFanfare, playGrandCelebration };
+})();
+
+/* ---------------- Canvas Particle Engine ---------------- */
+const Sky = (() => {
+    const c = $('skyCanvas');
+    const ctx = c.getContext('2d');
+    let w = 0, h = 0, dpr = 1;
+    let rockets = [], sparks = [], confetti = [];
+    let rafId = null, running = true;
+    const palette = ['#ffffff', '#ffdc1f', '#2234e8', '#15104d', '#fff6b8'];
+
+    function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth; h = window.innerHeight;
+        c.width = Math.floor(w * dpr); c.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function launchRocket(tx, ty, silent = false) {
+        if (prefersReducedMotion) return;
+        const sx = tx !== undefined ? tx + (Math.random() * 80 - 40) : w * (0.14 + Math.random() * 0.72);
+        const targetX = tx !== undefined ? tx : sx + (Math.random() * 120 - 60);
+        const targetY = ty !== undefined ? ty : h * (0.12 + Math.random() * 0.34);
+        rockets.push({
+            x: sx, y: h + 12, vx: (targetX - sx) / 36, vy: (targetY - (h + 12)) / 36,
+            color: palette[Math.floor(Math.random() * palette.length)], life: 0, maxLife: 36, silent
+        });
+    }
+
+    function explode(x, y, baseColor, silent) {
+        const count = isMobile() ? 38 : 66;
+        const alt = palette[Math.floor(Math.random() * palette.length)];
+        for (let i = 0; i < count; i++) {
+            const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+            const sp = (Math.random() * 3.8 + 1.6) * (isMobile() ? 0.85 : 1);
+            sparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, alpha: 1, decay: Math.random() * 0.014 + 0.011, size: Math.random() * 2.6 + 1.6, color: i % 3 === 0 ? alt : baseColor, g: 0.048 });
+        }
+        if (sparks.length > 900) sparks.splice(0, sparks.length - 900);
+        if (!silent) AudioEngine.playFireworkBurst(0.62);
+    }
+
+    function spawnConfetti(amount = 85) {
+        if (prefersReducedMotion) return;
+        const count = isMobile() ? Math.round(amount * 0.65) : amount;
+        for (let i = 0; i < count; i++) {
+            confetti.push({
+                x: Math.random() * w, y: -20 - Math.random() * 140,
+                vx: (Math.random() - 0.5) * 2.4, vy: Math.random() * 2.4 + 1.6,
+                w: Math.random() * 7 + 5, h: Math.random() * 4 + 3,
+                rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.16,
+                sway: Math.random() * Math.PI * 2, color: palette[Math.floor(Math.random() * palette.length)], alpha: 1
+            });
+        }
+        if (confetti.length > 260) confetti.splice(0, confetti.length - 260);
+    }
+
+    function crumbs(x, y) {
+        if (prefersReducedMotion) return;
+        for (let i = 0; i < 3; i++) {
+            confetti.push({ x, y, vx: (Math.random() - 0.5) * 4, vy: Math.random() * 3 + 2, w: Math.random() * 6 + 3, h: 3, rot: Math.random() * 6, vrot: 0.2, sway: Math.random() * 6, color: i ? '#c3cbdc' : '#8f97ad', alpha: 1 });
+        }
+        if (confetti.length > 260) confetti.splice(0, confetti.length - 260);
+    }
+
+    function barrage(count = 5) {
+        for (let i = 0; i < count; i++) {
+            setTimeout(() => launchRocket(w * (0.14 + Math.random() * 0.72), h * (0.12 + Math.random() * 0.36), i > 2), i * 280);
+        }
+    }
+
+    function step() {
+        if (!running) { rafId = null; return; }
+        ctx.clearRect(0, 0, w, h);
+
+        for (let i = rockets.length - 1; i >= 0; i--) {
+            const r = rockets[i];
+            r.x += r.vx; r.y += r.vy; r.life++;
+            ctx.globalAlpha = 0.9; ctx.fillStyle = '#fff';
+            ctx.beginPath(); ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2); ctx.fill();
+            ctx.globalAlpha = 0.45; ctx.strokeStyle = r.color; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.lineTo(r.x - r.vx * 3.5, r.y - r.vy * 3.5); ctx.stroke();
+            if (r.life >= r.maxLife) { explode(r.x, r.y, r.color, r.silent); rockets.splice(i, 1); }
+        }
+        for (let i = sparks.length - 1; i >= 0; i--) {
+            const p = sparks[i];
+            p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= 0.985; p.vy *= 0.985; p.alpha -= p.decay;
+            if (p.alpha <= 0) { sparks.splice(i, 1); continue; }
+            ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+        }
+        for (let i = confetti.length - 1; i >= 0; i--) {
+            const cf = confetti[i];
+            cf.sway += 0.05; cf.x += cf.vx + Math.sin(cf.sway) * 0.7; cf.y += cf.vy; cf.rot += cf.vrot;
+            if (cf.y > h - 90) cf.alpha -= 0.015;
+            if (cf.y > h + 24 || cf.alpha <= 0) { confetti.splice(i, 1); continue; }
+            ctx.save(); ctx.translate(cf.x, cf.y); ctx.rotate(cf.rot); ctx.globalAlpha = cf.alpha;
+            ctx.fillStyle = cf.color; ctx.fillRect(-cf.w / 2, -cf.h / 2, cf.w, cf.h); ctx.restore();
+        }
+        ctx.globalAlpha = 1;
+        rafId = requestAnimationFrame(step);
+    }
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    rafId = requestAnimationFrame(step);
+    return { spawnConfetti, crumbs, barrage, start: () => { if (!running) { running = true; if (!rafId) rafId = requestAnimationFrame(step); } }, pause: () => { running = false; } };
+})();
+
+/* ---------------- Countdown and midnight ---------------- */
+function setYearCopy() {
+    if (state.revealed) state.until = `Happy New Year ${YEAR_TO}`;
+    document.querySelectorAll('[data-year]').forEach(n => { n.textContent = state.revealed ? YEAR_TO : YEAR_FROM; });
+    document.querySelectorAll('[data-until]').forEach(n => { n.textContent = state.until; });
+}
+
+// Only take over the screen when someone is reading a card or on the welcome page, never mid-edit.
+const canCelebrate = () => state.view === 'welcome' || state.view === 'opened';
+
+function startFireworks() {
+    Sky.barrage(7);
+    Sky.spawnConfetti(110);
+    clearInterval(state.fireworkInterval);
+    let rounds = 0;
+    state.fireworkInterval = setInterval(() => {
+        if (document.hidden) return;
+        if (++rounds > 6 || !canCelebrate()) return clearInterval(state.fireworkInterval);
+        Sky.barrage(2);
+    }, 2800);
+}
+
+function revealNewYear() {
+    state.revealed = true;
+    $('finalOverlay').hidden = true;
+    setTimeout(() => state.wakeLock?.release().catch(() => {}), 60000);
+    if (!canCelebrate()) return setYearCopy();
+    const years = document.querySelectorAll('[data-year]'), anim = c => years.forEach(y => { y.className = `ticket-year ${c}`; });
+    if (prefersReducedMotion) setYearCopy();
+    else {
+        anim('flip-out');
+        setTimeout(() => { setYearCopy(); anim('flip-in'); }, 520);
+    }
+    startFireworks();
+    AudioEngine.playGrandCelebration();
+}
+
+async function keepAwake() {
+    if (state.wakeLock || !navigator.wakeLock) return;
+    try {
+        state.wakeLock = await navigator.wakeLock.request('screen');
+        state.wakeLock.addEventListener('release', () => { state.wakeLock = null; });
+    } catch {}
+}
+
+function updateTimer() {
+    if (state.revealed) return;
+    const left = Math.ceil((TARGET - Date.now()) / 1000);
+    if (left <= 0) return revealNewYear();
+
+    const d = Math.floor(left / 86400), pad = n => String(n).padStart(2, '0');
+    state.until = `${YEAR_TO} drops in ${d ? `${d} ${d === 1 ? 'day' : 'days'}, ` : ''}${pad(Math.floor(left / 3600) % 24)}:${pad(Math.floor(left / 60) % 60)}:${pad(left % 60)}`;
+    document.querySelectorAll('[data-until]').forEach(n => { n.textContent = state.until; });
+
+    if (left < 600 && state.view === 'opened' && !document.hidden) keepAwake();
+
+    const final = left <= 10 && canCelebrate();
+    $('finalOverlay').hidden = !final;
+    if (final && state.lastSecond !== left) {
+        state.lastSecond = left;
+        const n = $('finalNumber');
+        n.textContent = left;
+        n.classList.remove('pulse');
+        void n.offsetWidth;
+        n.classList.add('pulse');
+        AudioEngine.playTick(left);
+    }
+}
+
+/* ---------------- Screens ---------------- */
+function show(view, title) {
+    state.view = view;
+    document.querySelectorAll('main audio').forEach(a => a.pause());
+    $('welcome').hidden = view !== 'welcome';
+    $('create').hidden = view !== 'create';
+    $('receive').hidden = view !== 'sealed' && view !== 'opened';
+    document.title = title;
+    scrollTo(0, 0);
+    document.querySelector('main > section:not([hidden]) h1').focus({ preventScroll: true });
+}
+
+function showSealed(card, isTry) {
+    received = card;
+    $('cardTitle').textContent = card.to ? `${card.to}, you’ve got a scratchie` : 'You’ve got a scratchie';
+    $('cardFrom').textContent = card.from ? `${card.from} hid a New Year message under the foil. Get scratching.` : 'There’s a New Year message under the foil. Get scratching.';
+    $('makeOwn').hidden = isTry || Boolean(keepsake);
+    $('backBtn').hidden = !isTry;
+    $('afterCta').hidden = true;
+    $('cardLetter').replaceChildren();   // always start on the front
+    paintLetter($('cardLetter'), card);
+    scratchPad($('receive'), cardRevealed);
+    show('sealed', $('cardTitle').textContent);
+}
+
+function cardRevealed() {
+    state.view = 'opened';
+    $('cardTitle').textContent = received.to ? `Big W for ${received.to}` : 'Big W for you';
+    $('cardFrom').textContent = received.from ? `Straight from ${received.from}. Happy New Year!` : 'Happy New Year!';
+    $('afterCta').hidden = false;
+    $('cardTitle').focus({ preventScroll: true });
+    updateTimer();
+    startFireworks();
+    // resume() can stay pending if the browser blocks audio, so never wait on it before showing the card
+    AudioEngine.unlock().then(ok => { if (ok) state.revealed ? AudioEngine.playGrandCelebration() : AudioEngine.playCelebrationFanfare(); });
+}
+
+function showWelcome() {
+    show('welcome', `Scratchie ${YEAR_TO}: New Year cards you scratch`);
+    paintLetter($('demo').querySelector('.slot'), FORTUNE);
+    scratchPad($('demo'), () => {
+        $('demo').querySelector('.react').textContent = 'You ate that. Now make one for someone.';
+        Sky.barrage(3);
+        Sky.spawnConfetti(80);
+        AudioEngine.unlock().then(ok => { if (ok) AudioEngine.playCelebrationFanfare(); });
+    });
+}
+
+function showCreate() {
+    if (!draft) {
+        draft = loadDraft();
+        fillForm();
+    }
+    show('create', 'Cook up a New Year scratchie');
+}
+
+function route() {
+    if (keepsake) return showSealed(cleanCard(keepsake), false);
+    const card = cardFromUrl();
+    if (card) return showSealed(card, false);
+    if (location.hash === '#create') return showCreate();
+    showWelcome();
+}
+
+/* ---------------- Creating ---------------- */
+function fillForm() {
+    $('inputTo').value = draft.to;
+    $('inputFrom').value = draft.from;
+    $('inputMsg').value = draft.msg;
+    renderPhotoList();
+    renderVoice();
+    paintLetter($('previewLetter'), draft);
+    updateSend();
+}
+
+function renderPhotoList() {
+    $('photoList').replaceChildren(...draft.photos.map((p, i) => {
+        const row = document.createElement('div'), img = document.createElement('img');
+        const cap = document.createElement('input'), del = document.createElement('button');
+        row.className = 'photo-row';
+        img.src = p.dataUrl;
+        img.alt = '';
+        cap.type = 'text';
+        cap.dir = 'auto';
+        cap.maxLength = 60;
+        cap.value = p.caption;
+        cap.placeholder = 'Caption it';
+        cap.setAttribute('aria-label', `Caption for photo ${i + 1}`);
+        cap.addEventListener('input', () => { p.caption = cap.value.trim(); draftChanged(); });
+        del.type = 'button';
+        del.className = 'btn';
+        del.textContent = 'Yeet';
+        del.setAttribute('aria-label', `Yeet photo ${i + 1} (removes it)`);
+        del.addEventListener('click', () => {
+            draft.photos.splice(i, 1);
+            renderPhotoList();
+            draftChanged();
+            $('addPhotosBtn').focus();
+        });
+        row.append(img, cap, del);
+        return row;
+    }));
+    $('addPhotosBtn').disabled = draft.photos.length >= MAX_PHOTOS;
+}
+
+const readFile = file => new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(file);
+});
+
+async function compressImage(file) {
+    if (file.type === 'image/gif') {   // a canvas would drop the animation
+        if (file.size > MAX_FILE) throw new Error('too big');
+        return readFile(file);
+    }
+    const url = URL.createObjectURL(file);
+    try {
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        const scale = Math.min(1, 920 / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.width * scale));
+        c.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        return c.toDataURL('image/jpeg', 0.8);
+    } finally { URL.revokeObjectURL(url); }
+}
+
+async function addPhotos(files) {
+    const target = draft, failed = [];
+    let skipped = 0;
+    $('photoStatus').textContent = 'Adding pics…';
+    for (const file of files) {
+        if (target.photos.length >= MAX_PHOTOS) { skipped++; continue; }
+        try {
+            const dataUrl = await compressImage(file);
+            if (target.photos.length < MAX_PHOTOS) target.photos.push({ dataUrl, caption: '' });
+            else skipped++;
+        } catch { failed.push(file.name); }
+    }
+    if (target !== draft) return;   // started over meanwhile
+    $('photoStatus').textContent = [
+        failed.length && `${failed.join(', ')} flopped and didn’t get added. Try a JPG or PNG, or a GIF under 4.5 MB.`,
+        skipped && `A card maxes out at ${MAX_PHOTOS} pics, so ${skipped} ${skipped === 1 ? 'was' : 'were'} left out.`
+    ].filter(Boolean).join(' ') || `${target.photos.length} of ${MAX_PHOTOS} pics added. Serving.`;
+    renderPhotoList();
+    draftChanged();
+}
+
+function renderVoice(message = '') {
+    const has = Boolean(draft.voice), a = $('draftAudio');
+    a.hidden = !has;
+    $('clearVoiceBtn').hidden = !has;
+    if (has) a.src = draft.voice.dataUrl; else a.removeAttribute('src');
+    $('voiceStatus').textContent = message;
+}
+
+function setVoice(dataUrl, message) {
+    draft.voice = dataUrl ? { dataUrl } : null;
+    renderVoice(message);
+    draftChanged();
+}
+
+async function toggleRecording() {
+    if (state.recorder) { if (state.recorder.state === 'recording') state.recorder.stop(); return; }
+    const say = t => { $('voiceStatus').textContent = t; };
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+        return say('This browser can’t record. Big L. Upload an audio file instead.');
+    }
+    let stream, timer;
+    const target = draft;
+    const done = () => {
+        clearInterval(timer);
+        stream?.getTracks().forEach(t => t.stop());
+        state.recorder = null;
+        $('recBtn').textContent = 'Record a yap';
+    };
+    $('recBtn').disabled = true;
+    try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        // AAC first: it plays on the widest range of phones
+        const mimeType = ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported(t));
+        const rec = new MediaRecorder(stream, mimeType ? { mimeType } : {}), chunks = [], start = Date.now();
+        rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+        rec.onerror = () => { done(); say('Recording flopped. Run it back, or upload an audio file.'); };
+        rec.onstop = async () => {
+            done();
+            if (target !== draft) return;
+            if (!chunks.length) return say('Pure silence, nothing got recorded. Run it back, or upload an audio file.');
+            setVoice(await readFile(new Blob(chunks, { type: rec.mimeType })), 'Voice note’s in. Certified yapper.');
+        };
+        rec.start(250);
+        state.recorder = rec;
+        $('recBtn').textContent = 'Stop the yap';
+        const tick = () => { const s = Math.floor((Date.now() - start) / 1000); say(`Recording ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`); };
+        tick();
+        timer = setInterval(tick, 500);
+    } catch (err) {
+        done();
+        say({
+            NotFoundError: 'No microphone found. Upload an audio file instead.',
+            NotReadableError: 'Another app is hogging your mic. Close it and try again.'
+        }[err.name] || 'We can’t hear you. Allow microphone access in your browser, or upload an audio file.');
+    } finally { $('recBtn').disabled = false; }
+}
+
+/* ---------------- Sending ---------------- */
+const nyText = url => `${draft.to ? `${draft.to}, I` : 'I'} made you a New Year scratchie. Scratch it here, no peeking:\n${url}`;
+
+function updateSend() {
+    const media = draft.photos.length > 0 || Boolean(draft.voice), useFile = media || IS_LOCAL;
+    $('sendNote').textContent = [
+        media ? 'Links only carry your text. For the full lore (pics and voice), download the card and send the file.' : '',
+        IS_LOCAL ? 'Heads up: this site’s only running on your computer, so links won’t open for anyone else. Send the file instead.' : '',
+        !useFile ? 'Your message lives inside the link, so anyone who has it can read it. Don’t drop tea you’d regret.' : ''
+    ].filter(Boolean).join(' ');
+    $('downloadBtn').classList.toggle('primary', useFile);
+    $('copyBtn').classList.toggle('primary', !useFile);
+    $('copyBtn').textContent = media ? 'Copy the link (text only)' : 'Copy the link';
+    $('whatsappBtn').hidden = useFile;
+    $('shareBtn').hidden = useFile || !navigator.share;
+    $('whatsappBtn').href = `https://wa.me/?text=${encodeURIComponent(nyText(cardUrl(draft)))}`;
+    $('sendStatus').textContent = '';
+}
+
+async function copyLink() {
+    const url = cardUrl(draft);
+    let ok = true;
+    try { await navigator.clipboard.writeText(url); }
+    catch {
+        const t = document.createElement('textarea');
+        t.value = url;
+        document.body.append(t);
+        t.select();
+        ok = document.execCommand('copy');
+        t.remove();
+        $('copyBtn').focus();
+    }
+    $('sendStatus').textContent = ok ? 'Link copied. Go drop it in the chat.' : `Copying flopped, so grab the link yourself: ${url}`;
+}
+
+function buildCardFile(card) {
+    const doc = new DOMParser().parseFromString(PRISTINE, 'text/html');
+    doc.documentElement.classList.remove('js');
+    doc.getElementById('keepsakeData').textContent = JSON.stringify(card).replace(/</g, '\\u003c');
+    // Readable copy for places that block scripts
+    const plain = document.createElement('div');
+    paintLetter(plain, card);
+    plain.querySelector('.letter-voice').remove();
+    plain.querySelectorAll('[inert]').forEach(e => { e.inert = false; });
+    doc.getElementById('noJs').replaceChildren(doc.importNode(plain, true));
+    return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+}
+
+function downloadCard() {
+    const url = URL.createObjectURL(new Blob([buildCardFile(draft)], { type: 'text/html;charset=utf-8' }));
+    const a = document.createElement('a');
+    const slug = draft.to.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+    a.href = url;
+    a.download = `new-year-card${slug ? `-for-${slug}` : ''}.html`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    $('sendStatus').textContent = 'Downloaded. Send them the file in a chat or email. It opens in their web browser.';
+}
+
+/* ---------------- Events ---------------- */
+$('brand').href = BASE;
+document.querySelectorAll('[data-create]').forEach(a => { a.href = `${BASE}#create`; });
+$('exampleLink').href = cardUrl({ to: 'bestie', from: 'Your fave', msg: STARTERS.Bestie });
+
+$('soundBtn').addEventListener('click', () => AudioEngine.setMuted(!state.muted));
+$('fireworksBtn').addEventListener('click', async () => {
+    Sky.barrage(5);
+    Sky.spawnConfetti(90);
+    if (await AudioEngine.unlock()) AudioEngine.playCelebrationFanfare();
+});
+$('tryBtn').addEventListener('click', () => showSealed(draft, true));
+$('backBtn').addEventListener('click', showCreate);
+
+for (const [name, msg] of Object.entries(STARTERS)) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn';
+    b.textContent = name;
+    b.addEventListener('click', () => {
+        const own = draft.msg && !Object.values(STARTERS).includes(draft.msg);
+        if (own && !confirm('Swap out the message you wrote?')) return;
+        $('inputMsg').value = draft.msg = msg;
+        draftChanged();
+    });
+    $('starters').append(b);
+}
+for (const [id, key] of [['inputTo', 'to'], ['inputFrom', 'from'], ['inputMsg', 'msg']]) {
+    $(id).addEventListener('input', e => { draft[key] = e.target.value.trim(); draftChanged(); });
+}
+
+$('addPhotosBtn').addEventListener('click', () => $('photoInput').click());
+$('photoInput').addEventListener('change', e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) addPhotos(f); });
+$('recBtn').addEventListener('click', toggleRecording);
+$('addAudioBtn').addEventListener('click', () => $('audioInput').click());
+$('audioInput').addEventListener('change', async e => {
+    const file = e.target.files[0], target = draft;
+    e.target.value = '';
+    if (!file) return;
+    if (file.size > MAX_FILE) { $('voiceStatus').textContent = 'That file’s too thicc. Keep it under 4.5 MB.'; return; }
+    try {
+        const dataUrl = await readFile(file);
+        if (target === draft) setVoice(dataUrl, 'Voice note’s in. Certified yapper.');
+    } catch { $('voiceStatus').textContent = 'That file’s not giving. We couldn’t read it, so try another one.'; }
+});
+$('clearVoiceBtn').addEventListener('click', () => { setVoice(null, 'Voice note yeeted.'); $('recBtn').focus(); });
+
+$('downloadBtn').addEventListener('click', downloadCard);
+$('copyBtn').addEventListener('click', copyLink);
+$('shareBtn').addEventListener('click', () => navigator.share({ title: 'A New Year scratchie', text: nyText(cardUrl(draft)) }).catch(() => {}));
+$('resetBtn').addEventListener('click', () => {
+    if (!confirm('Scrap this card and start over? You can’t undo it.')) return;
+    if (state.recorder?.state === 'recording') state.recorder.stop();
+    draft = cleanCard(null);
+    fillForm();
+    draftChanged();
+    $('photoStatus').textContent = `Up to ${MAX_PHOTOS}. Yes, even the blurry ones.`;
+    scrollTo(0, 0);
+    $('inputTo').focus();
+});
+
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) Sky.pause();
+    else { Sky.start(); updateTimer(); }
+});
+addEventListener('hashchange', () => {
+    if (keepsake) return;
+    // Moving to or from a card link starts clean, so nothing leaks between cards
+    if (cardFromUrl() || received) location.reload(); else route();
+});
+
+if (keepsake) $('brand').removeAttribute('href');
+setYearCopy();
+route();
+updateTimer();
+setInterval(updateTimer, 250);
+})();
+    </script>
+</body>
+</html>
