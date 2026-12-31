@@ -626,12 +626,21 @@ function paintLetter(root, card) {
         flipper.querySelector('.front').inert = on;
         flipper.querySelector('.back').inert = !on;
     };
+    const prevPic = q('.prev'), nextPic = q('.next');
+    let goal = null;
     const at = () => Math.round(slides.scrollLeft / (slides.clientWidth || 1));
     const showCount = () => {
         const text = `${at() + 1} of ${total}`;
         if (count.textContent !== text) count.textContent = text;
+        prevPic.setAttribute('aria-disabled', at() === 0);
+        nextPic.setAttribute('aria-disabled', at() === total - 1);
+        if (goal !== null && Math.abs(slides.scrollLeft - goal * slides.clientWidth) < 2) goal = null;
     };
-    const go = by => slides.scrollTo({ left: (at() + by + total) % total * slides.clientWidth, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    const go = by => {
+        goal = Math.max(0, Math.min(total - 1, (goal ?? at()) + by));   // count from where we're heading, so quick taps add up
+        slides.scrollTo({ left: goal * slides.clientWidth, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        showCount();
+    };
     flipper.classList.toggle('has-pics', total > 0);
     toBack.textContent = total === 1 ? 'Flip it for the pic' : 'Flip it for the pics';
     toBack.hidden = q('.back').hidden = !total;
@@ -641,8 +650,9 @@ function paintLetter(root, card) {
         flip(false);
         toBack.focus({ preventScroll: true });
     });
-    q('.prev').addEventListener('click', () => go(-1));
-    q('.next').addEventListener('click', () => go(1));
+    prevPic.addEventListener('click', () => go(-1));
+    nextPic.addEventListener('click', () => go(1));
+    slides.addEventListener('pointerdown', () => { goal = null; });
     slides.addEventListener('scroll', showCount, { passive: true });
     flip(wasFlipped);
 
