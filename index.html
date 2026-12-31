@@ -292,7 +292,7 @@
                         <p class="label" id="startersLabel">No words? Steal ours for your…</p>
                         <div class="row" id="starters" role="group" aria-labelledby="startersLabel"></div>
                         <label for="inputMsg">Your message</label>
-                        <textarea id="inputMsg" dir="auto" maxlength="1000" aria-describedby="msgHint" placeholder="Say it with your whole chest"></textarea>
+                        <textarea id="inputMsg" dir="auto" maxlength="1500" aria-describedby="msgHint" placeholder="Say it with your whole chest"></textarea>
                         <p class="hint" id="msgHint">Yap as long as you want. Long ones turn into sticky notes they swipe through.</p>
                     </section>
                     <section>
@@ -450,7 +450,7 @@ const str = (v, max) => typeof v === 'string' ? v.trim().slice(0, max) : '';
 function cleanCard(d) {
     d = d && typeof d === 'object' ? d : {};
     return {
-        to: str(d.to, 40), from: str(d.from, 40), msg: str(d.msg, 1000),
+        to: str(d.to, 40), from: str(d.from, 40), msg: str(d.msg, 1500),
         photos: (Array.isArray(d.photos) ? d.photos : [])
             .filter(p => p && /^data:image\//.test(p.dataUrl)).slice(0, MAX_PHOTOS)
             .map(p => ({ dataUrl: p.dataUrl, caption: str(p.caption, 60) })),
